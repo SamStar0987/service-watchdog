@@ -1,0 +1,11 @@
+[Unit]
+Description=Service Watchdog Health Check
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/sam/projects/service-watchdog
+ExecStart=/home/sam/projects/service-watchdog/health_check.sh
+StandardOutput=journal
+StandardError=journal
